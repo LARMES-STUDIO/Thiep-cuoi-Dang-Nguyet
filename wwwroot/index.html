@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title></title>
+  <meta name="description" content="">
+  <link rel="icon" type="image/png" href="assets/heart.png">
+
+  <!-- Google Fonts: Italianno & Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Italianno&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Modular Stylesheet (Theming via CSS Variables) -->
+  <link rel="stylesheet" href="css/style.css?v=2.4">
+</head>
+
+<body>
+
+  <!-- Floating Background Music Player -->
+  <button class="music-player-btn" id="musicToggle" title="Bật/Tắt nhạc nền" aria-label="Bật/Tắt nhạc nền">
+    <i class="fa-solid fa-compact-disc"></i>
+  </button>
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <!-- Global Toast Notification Box -->
+  <div class="toast-msg" id="toastBox"></div>
+
+  <!-- Main Mobile-First Wedding Invitation Wrapper -->
+  <main class="wedding-wrapper">
+
+    <!-- SVG Vector Organic Ribbon Accents -->
+    <div class="bg-ribbon-layer">
+      <img class="ribbon-img ribbon-top" src="assets/Vector 1.png" alt="">
+      <svg class="ribbon-path" style="top: 1060px; left: 10px;" viewBox="0 0 480 450">
+        <path d="M520,80 C360,200 40,40 -20,280 C120,400 400,280 490,420" stroke-width="5" />
+      </svg>
+      <svg class="ribbon-path" style="top: 1075px;" viewBox="0 0 480 450">
+        <path d="M520,80 C360,200 40,40 -20,280 C120,400 400,280 490,420" />
+      </svg>
+      <svg class="ribbon-path" style="top: 1560px;" viewBox="0 0 480 500">
+        <path d="M-20,100 C150,300 450,150 490,360 C300,480 80,280 -30,460" />
+      </svg>
+    </div>
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section cinematic" data-animate>
+      <div class="hero-image-box">
+        <img id="imgHero" class="img-cover" alt="Ảnh cưới chính" loading="eager">
+
+        <!-- Vertical Stacked Date Overlay (Nằm đè góc trên bên trái ảnh) -->
+        <div class="hero-stacked-date cinematic delay-1" id="heroStackedDate" data-animate>
+          <span class="date-num" id="txtHeroDay">14</span>
+          <div class="date-divider"></div>
+          <span class="date-num" id="txtHeroMonth">12</span>
+          <div class="date-divider"></div>
+          <span class="date-num" id="txtHeroYear">26</span>
+        </div>
+      </div>
+
+      <!-- Botanical Accent ở phía dưới ảnh cưới chính -->
+      <img id="imgBotanicalSaveTheDate" class="botanical-accent accent-hero-bottom" alt="Nhánh hoa trang trí">
+    </section>
+
+    <!-- 2. SAVE THE DATE & COUPLE INFO -->
+    <section class="save-the-date-section">
+      <h1 class="save-the-date-title cinematic delay-1" id="txtHeaderScript" data-animate></h1>
+
+      <!-- Date Bar Box -->
+      <div class="date-badge-container cinematic delay-2" data-animate>
+        <div class="date-day-text" id="txtDayOfWeek"></div>
+        <div class="date-center-box">
+          <span class="date-center-month" id="txtMonth"></span>
+          <span class="date-center-day" id="txtDay"></span>
+          <span class="date-center-year" id="txtYear"></span>
+        </div>
+        <div class="date-time-text" id="txtTime"></div>
+      </div>
+
+      <!-- Groom & Bride Header Names -->
+      <div class="couple-names-block cinematic delay-3" data-animate>
+        <div class="person-entry groom">
+          <div class="person-name" id="txtGroomName"></div>
+          <span class="person-role" id="txtGroomRole"></span>
+        </div>
+        <div class="ampersand-sign">&</div>
+        <div class="person-entry bride">
+          <span class="person-role" id="txtBrideRole"></span>
+          <div class="person-name" id="txtBrideName"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HERO DUO GALLERY PHOTOS -->
+    <section class="hero-duo-photos">
+      <div class="photo-card-wrap photo-card-tall cinematic delay-1" data-animate>
+        <img id="imgDuoLeft" class="img-cover" alt="Ảnh đôi góc trái" loading="lazy">
+      </div>
+      <div class="photo-card-wrap photo-card-short cinematic delay-2" data-animate>
+        <img id="imgDuoRight" class="img-cover" alt="Ảnh đôi góc phải" loading="lazy">
+      </div>
+    </section>
+
+    <!-- 4. INVITATION LETTER & LOVE QUOTE -->
+    <section class="content-section" style="padding-top: 10px; position: relative;">
+      <div class="section-ornament cinematic" id="txtOrnamentText" data-animate></div>
+      <h2 class="section-title cinematic delay-1" id="txtInvitationTitle" data-animate></h2>
+      <p class="invitation-quote cinematic delay-2" id="txtInvitationQuote" data-animate></p>
+      <p class="invitation-submessage cinematic delay-3" id="txtInvitationSubMessage" data-animate></p>
+
+      <!-- Countdown Timer -->
+      <div class="countdown-card cinematic delay-4" data-animate>
+        <div class="countdown-grid">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdDays">00</span>
+            <span class="countdown-label">Ngày</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdHours">00</span>
+            <span class="countdown-label">Giờ</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdMins">00</span>
+            <span class="countdown-label">Phút</span>
+          </div>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdSecs">00</span>
+            <span class="countdown-label">Giây</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAMILY & PARENTS INFO (STAGGERED DESIGN LIKE SAMPLE) -->
+    <section class="family-section content-section" style="padding-top: 10px; position: relative;">
+      <!-- Botanical Accent: Góc dưới bên trái -->
+      <img id="imgBotanicalFamily" class="botanical-accent accent-bottom-left" alt="Nhánh hoa trang trí">
+      <div class="family-staggered-grid">
+        <!-- Cột Cô Dâu / Nhà Gái (Bên Trái) -->
+        <div class="family-column bride-column cinematic delay-1" data-animate>
+          <div class="family-photo-card">
+            <img id="imgBrideAvatar" class="img-cover" alt="Ảnh Cô Dâu">
+          </div>
+          <div class="family-person-name" id="txtBridePersonName"></div>
+          <div class="family-details-box">
+            <div class="family-heading-line">NHÀ GÁI</div>
+            <div class="family-parent-item">Ông. <span id="txtBrideDad"></span></div>
+            <div class="family-parent-item">Bà. <span id="txtBrideMom"></span></div>
+          </div>
+        </div>
+
+        <!-- Dấu Ampersand giữa 2 cột (Dịch xuống dưới) -->
+        <div class="family-ampersand cinematic delay-2" data-animate>&</div>
+
+        <!-- Cột Chú Rể / Nhà Trai (Bên Phải - Tiêu đề ngang bằng ảnh Cô Dâu) -->
+        <div class="family-column groom-column cinematic delay-2" data-animate>
+          <div class="family-script-title cinematic" data-animate>Wedding of</div>
+          <div class="family-photo-card">
+            <img id="imgGroomAvatar" class="img-cover" alt="Ảnh Chú Rể">
+          </div>
+          <div class="family-person-name" id="txtGroomPersonName"></div>
+          <div class="family-details-box">
+            <div class="family-heading-line">NHÀ TRAI</div>
+            <div class="family-parent-item">Ông. <span id="txtGroomDad"></span></div>
+            <div class="family-parent-item">Bà. <span id="txtGroomMom"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WEDDING PROGRAM TIMELINE -->
+    <section class="content-section" style="padding-top: 15px;">
+      <div class="section-ornament cinematic" data-animate>Chương Trình</div>
+      <h2 class="section-title cinematic delay-1" data-animate>LỊCH TRÌNH TIỆC CƯỚI</h2>
+      <div class="timeline-wrap" id="timelineContainer"></div>
+    </section>
+
+    <!-- 7. VENUE & LOCATION MAP -->
+    <section class="content-section" style="padding-top: 10px; position: relative;">
+      <!-- Botanical Accents: Xung quanh thẻ Nơi diễn ra hôn lễ -->
+      <img id="imgBotanicalVenue1" class="botanical-accent accent-venue-top-right" alt="Nhánh hoa trang trí">
+
+      <div class="section-ornament cinematic" data-animate>Địa Điểm</div>
+      <h2 class="section-title cinematic delay-1" data-animate>NƠI DIỄN RA HÔN LỄ</h2>
+
+      <div class="venue-card cinematic delay-2" data-animate>
+        <div class="venue-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <div class="venue-name" id="txtVenueName"></div>
+        <div class="venue-address" id="txtVenueAddress"></div>
+
+        <div class="btn-group-center">
+          <a id="btnMapLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-action btn-primary">
+            <i class="fa-solid fa-diamond-turn-right"></i> Xem Chỉ Đường Google Maps
+          </a>
+          <!-- <button class="btn-action btn-secondary" id="addToCalBtn">
+            <i class="fa-regular fa-calendar-plus"></i> Thêm Vào Lịch Của Bạn
+          </button> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7.5 DRESSCODE SUGGESTION -->
+    <section class="content-section" style="padding-top: 10px;">
+      <div class="section-ornament cinematic" id="txtDresscodeOrnament" data-animate>Trang Phục</div>
+      <h2 class="section-title cinematic delay-1" id="txtDresscodeTitle" data-animate>GỢI Ý DRESSCODE</h2>
+      <div class="dresscode-card cinematic delay-2" data-animate>
+        <p class="dresscode-desc" id="txtDresscodeDesc">Để hình ảnh kỷ niệm đám cưới thêm phần hài hòa & xinh xắn, bạn
+          có thể ưu tiên chọn trang phục theo các tông màu gợi ý bên dưới nhé:</p>
+        <div class="dresscode-swatches" id="dresscodeSwatches">
+          <div class="dresscode-item">
+            <div class="dresscode-swatch" style="background-color: #FFFFFF;" title="White"></div><span
+              class="dresscode-name">White</span>
+          </div>
+          <div class="dresscode-item">
+            <div class="dresscode-swatch" style="background-color: #E8D8C8;" title="Beige"></div><span
+              class="dresscode-name">Beige</span>
+          </div>
+          <div class="dresscode-item">
+            <div class="dresscode-swatch" style="background-color: #839958;" title="Sage Green"></div><span
+              class="dresscode-name">Sage Green</span>
+          </div>
+          <div class="dresscode-item">
+            <div class="dresscode-swatch" style="background-color: #FCA2A0;" title="Pastel Pink"></div><span
+              class="dresscode-name">Pastel Pink</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PHOTO GALLERY (ALBUM) -->
+    <section class="content-section" style="padding-top: 15px;">
+      <div class="section-ornament cinematic" data-animate>Khoảnh Khắc</div>
+      <h2 class="section-title cinematic delay-1" data-animate>ALBUM HÌNH CƯỚI</h2>
+      <div class="gallery-grid" id="galleryContainer"></div>
+      <img id="imgBotanicalVenue2" class="botanical-accent accent-venue-bottom-left" alt="Nhánh hoa trang trí">
+    </section>
+
+    <!-- 10. RSVP & GUESTBOOK WISHES -->
+    <section class="content-section" style="padding-top: 15px; padding-bottom: 50px;">
+      <div class="section-ornament cinematic" data-animate>Xác Nhận Tham Dự</div>
+      <h2 class="section-title cinematic delay-1" data-animate>SỔ LƯU BÚT</h2>
+
+      <div class="rsvp-form-card cinematic delay-2" data-animate>
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="guestName">Họ và tên của bạn *</label>
+            <input type="text" id="guestName" class="form-input" placeholder="Nhập tên của bạn..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Bạn là khách mời của ai? *</label>
+            <div class="radio-pill-group">
+              <div class="radio-pill-item">
+                <input type="radio" id="sideGroom" name="guestSide" value="Nhà Trai" checked>
+                <label for="sideGroom">Nhà Trai</label>
+              </div>
+              <div class="radio-pill-item">
+                <input type="radio" id="sideBride" name="guestSide" value="Nhà Gái">
+                <label for="sideBride">Nhà Gái</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="guestCount">Số lượng người tham dự</label>
+            <select id="guestCount" class="form-select">
+              <option value="1">1 người (Đi một mình)</option>
+              <option value="2">2 người (Đi cùng người thương)</option>
+              <option value="3">3+ người (Cùng gia đình)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="guestWish">Gửi lời chúc phúc</label>
+            <textarea id="guestWish" class="form-textarea" rows="3"
+              placeholder="Gửi gắm lời chúc ngọt ngào nhất tới đôi uyên ương..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-rsvp">
+            <i class="fa-solid fa-paper-plane"></i> Gửi Xác Nhận & Lời Chúc
+          </button>
+        </form>
+
+        <!-- Dynamic Wishes List -->
+        <div class="guestbook-feed" id="wishesFeed">
+          <div class="wish-item">
+            <div class="wish-author">
+              <span>Anh Đức & Mai Anh</span>
+              <span class="wish-role-tag">Bạn Chú Rể</span>
+            </div>
+            <div class="wish-message">Chúc hai bạn trăm năm hạnh phúc, sớm đón thiên thần nhỏ nhé!</div>
+          </div>
+          <div class="wish-item">
+            <div class="wish-author">
+              <span>Hồng Nhung</span>
+              <span class="wish-role-tag">Bạn Cô Dâu</span>
+            </div>
+            <div class="wish-message">Chúc cậu luôn là cô gái hạnh phúc và rạng rỡ nhất!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. WEDDING GIFT / BANKING QR -->
+    <section class="content-section" style="padding-top: 15px;">
+      <div class="section-ornament cinematic" data-animate>Mừng Hạnh Phúc</div>
+      <h2 class="section-title cinematic delay-1" data-animate>HỘP MỪNG CƯỚI</h2>
+      <p class="invitation-quote cinematic delay-2" data-animate style="font-size: 0.95rem; margin-bottom: 18px;">
+        Nếu không thể tham dự trực tiếp, bạn cũng có thể gửi gắm tình cảm và lời chúc phúc đến chúng mình qua hình thức
+        dưới đây:
+      </p>
+
+      <div class="gift-cards-grid">
+        <!-- Hộp Quà Chú Rể -->
+        <div class="gift-box-card cinematic delay-1" id="giftBoxGroom" data-animate>
+          <div class="gift-box-header" onclick="toggleGiftBox('giftBoxGroom')">
+            <div class="gift-icon-badge"><i class="fa-solid fa-gift"></i></div>
+            <div class="gift-role" id="txtGiftGroomTitle"></div>
+            <div class="gift-subtitle">Bấm để mở hộp quà mừng</div>
+            <button class="btn-toggle-gift" type="button">
+              <i class="fa-solid fa-gift"></i> <span class="toggle-text">Mở Hộp Quà</span>
+            </button>
+          </div>
+
+          <div class="gift-box-body">
+            <div class="gift-content-inner">
+              <div class="qr-placeholder">
+                <img id="imgQrGroom" alt="QR Chú Rể">
+              </div>
+              <div class="bank-info" id="txtBankGroom"></div>
+              <button class="btn-copy" type="button" onclick="copyStk('stkGroom', 'Đã sao chép STK Chú Rể!')">
+                <i class="fa-regular fa-copy"></i> Sao chép STK
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hộp Quà Cô Dâu -->
+        <div class="gift-box-card cinematic delay-2" id="giftBoxBride" data-animate>
+          <div class="gift-box-header" onclick="toggleGiftBox('giftBoxBride')">
+            <div class="gift-icon-badge"><i class="fa-solid fa-gift"></i></div>
+            <div class="gift-role" id="txtGiftBrideTitle"></div>
+            <div class="gift-subtitle">Bấm để mở hộp quà mừng</div>
+            <button class="btn-toggle-gift" type="button">
+              <i class="fa-solid fa-gift"></i> <span class="toggle-text">Mở Hộp Quà</span>
+            </button>
+          </div>
+
+          <div class="gift-box-body">
+            <div class="gift-content-inner">
+              <div class="qr-placeholder">
+                <img id="imgQrBride" alt="QR Cô Dâu">
+              </div>
+              <div class="bank-info" id="txtBankBride"></div>
+              <button class="btn-copy" type="button" onclick="copyStk('stkBride', 'Đã sao chép STK Cô Dâu!')">
+                <i class="fa-regular fa-copy"></i> Sao chép STK
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FOOTER SECTION -->
+    <footer class="footer-section">
+      <svg class="footer-wave-top" viewBox="0 0 480 40" preserveAspectRatio="none">
+        <path d="M0,20 C120,40 220,5 340,25 C410,38 450,15 480,28 L480,40 L0,40 Z" fill="#0A3323" />
+      </svg>
+
+      <div class="footer-names cinematic" id="txtFooterThanks" data-animate></div>
+      <p class="footer-quote cinematic delay-1" id="txtFooterQuote" data-animate></p>
+      <div class="footer-tagline cinematic delay-2" id="txtFooterTagline" data-animate></div>
+    </footer>
+
+  </main>
+
+  <!-- Lightbox Photo Zoom Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <button class="lightbox-btn lightbox-close" id="lightboxClose" title="Đóng (Esc)"><i
+        class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" title="Ảnh trước (Phím mũi tên trái)"><i
+        class="fa-solid fa-chevron-left"></i></button>
+    <button class="lightbox-btn lightbox-next" id="lightboxNext" title="Ảnh sau (Phím mũi tên phải)"><i
+        class="fa-solid fa-chevron-right"></i></button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="Ảnh cưới phóng to">
+    </div>
+    <div class="lightbox-counter" id="lightboxCounter"></div>
+  </div>
+
+  <!-- Dynamic Config and DOM Engine Scripts -->
+  <script src="js/config.js?v=2.5"></script>
+  <script src="js/script.js?v=2.5"></script>
+</body>
+
+</html>

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Danh Sách Khách Mời & Lời Chúc Cưới</title>
+  <link rel="icon" type="image/png" href="assets/heart.png">
+
+  <!-- Google Fonts: Italianno & Crimson Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Italianno&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --color-bg: #F7F4D5;
+      --color-card: #FDFBF0;
+      --color-text: #0A3323;
+      --color-accent-pink: #FCA2A0;
+      --color-accent-green: #839958;
+      --color-white: #FFFFFF;
+      --font-heading: 'Italianno', cursive;
+      --font-body: 'Crimson Text', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.5;
+      padding: 20px 12px;
+      min-height: 100vh;
+    }
+
+    .admin-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--color-card);
+      border-radius: 24px;
+      padding: 24px 18px;
+      box-shadow: 0 12px 40px rgba(10, 51, 35, 0.1);
+      border: 2px solid rgba(252, 162, 160, 0.3);
+    }
+
+    .admin-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--color-accent-pink);
+    }
+
+    .admin-title-script {
+      font-family: var(--font-heading);
+      font-size: 3.2rem;
+      color: var(--color-accent-pink);
+      line-height: 1;
+    }
+
+    .admin-title-main {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    /* KPI STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(131, 153, 88, 0.2);
+    }
+
+    .stat-card i {
+      font-size: 1.3rem;
+      margin-bottom: 4px;
+      color: var(--color-accent-green);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #556644;
+      font-weight: 600;
+    }
+
+    /* CONTROLS & SEARCH */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-filter {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--color-accent-green);
+      background: transparent;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-filter.active,
+    .btn-filter:hover {
+      background: var(--color-text);
+      color: var(--color-bg);
+      border-color: var(--color-text);
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(10, 51, 35, 0.2);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #778866;
+    }
+
+    .btn-action {
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: none;
+      background: var(--color-accent-green);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* GUEST ITEMS CARD LIST */
+    .guest-list-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guest-card {
+      background: var(--color-white);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      border-left: 5px solid var(--color-accent-pink);
+      position: relative;
+    }
+
+    .guest-card.side-groom {
+      border-left-color: #5C8CD9;
+    }
+
+    .guest-card.side-bride {
+      border-left-color: #E26A96;
+    }
+
+    .guest-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .guest-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .guest-badge {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-groom {
+      background: #EBF2FF;
+      color: #2B5CB0;
+    }
+
+    .badge-bride {
+      background: #FFEBF2;
+      color: #B02B5C;
+    }
+
+    .guest-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: #556644;
+      margin-bottom: 8px;
+    }
+
+    .guest-wish {
+      background: #F8F7EE;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--color-text);
+      border-left: 3px solid var(--color-accent-green);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #778866;
+    }
+
+    .empty-state i {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+      .admin-container {
+        padding: 16px 12px;
+      }
+
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-container">
+    <div class="admin-header">
+      <div class="admin-title-script">Wedding Guestbook</div>
+      <h1 class="admin-title-main">DANH SÁCH KHÁCH MỜI XÁC NHẬN</h1>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <i class="fa-solid fa-users"></i>
+        <div class="stat-number" id="statTotalGuests">0</div>
+        <div class="stat-label">Tổng người tham dự</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-mars"></i>
+        <div class="stat-number" id="statGroomGuests">0</div>
+        <div class="stat-label">Khách Nhà Trai</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-venus"></i>
+        <div class="stat-number" id="statBrideGuests">0</div>
+        <div class="stat-label">Khách Nhà Gái</div>
+      </div>
+      <div class="stat-card">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <div class="stat-number" id="statTotalSubmissions">0</div>
+        <div class="stat-label">Lượt lời chúc</div>
+      </div>
+    </div>
+
+    <!-- CONTROLS BAR -->
+    <div class="controls-bar">
+      <div class="filter-btn-group">
+        <button class="btn-filter active" onclick="setFilter('all', this)">Tất cả</button>
+        <button class="btn-filter" onclick="setFilter('Nhà Trai', this)">💙 Nhà Trai</button>
+        <button class="btn-filter" onclick="setFilter('Nhà Gái', this)">💖 Nhà Gái</button>
+      </div>
+
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="Tìm tên khách..."
+          oninput="handleSearch()">
+      </div>
+
+      <button class="btn-action" onclick="fetchRsvpData()">
+        <i class="fa-solid fa-rotate-right"></i> Làm mới
+      </button>
+    </div>
+
+    <!-- GUEST LIST WRAPPER -->
+    <div class="guest-list-wrap" id="guestListContainer">
+      <div class="empty-state">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>Đang tải danh sách khách mời...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=2.4"></script>
+  <script>
+    let allData = [];
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    async function fetchRsvpData() {
+      const container = document.getElementById('guestListContainer');
+      try {
+        const firebaseUrl = (typeof WEDDING_CONFIG !== 'undefined' && WEDDING_CONFIG.webhook && WEDDING_CONFIG.webhook.rsvpUrl)
+          ? WEDDING_CONFIG.webhook.rsvpUrl
+          : 'https://wedding-invitation1-dee57-default-rtdb.asia-southeast1.firebasedatabase.app/dam-cuoi/dang-nguyet/rsvp.json';
+
+        const res = await fetch(firebaseUrl);
+        const rawData = await res.json();
+
+        if (!rawData) {
+          allData = [];
+        } else {
+          // Chuyển Object của Firebase thành Array cho danh-sach.html đọc
+          allData = Object.values(rawData);
+        }
+
+        updateStats();
+        renderList();
+      } catch (err) {
+        console.error(err);
+        if (container) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-solid fa-heart-crack"></i>
+              <p>Chưa có dữ liệu hoặc không thể nạp danh sách.</p>
+            </div>
+          `;
+        }
+      }
+    }
+
+    function updateStats() {
+      let totalGuests = 0;
+      let groomGuests = 0;
+      let brideGuests = 0;
+
+      allData.forEach(item => {
+        const count = parseInt(item.guestsCount || 1, 10);
+        totalGuests += count;
+        if (item.side === 'Nhà Trai') {
+          groomGuests += count;
+        } else if (item.side === 'Nhà Gái') {
+          brideGuests += count;
+        }
+      });
+
+      document.getElementById('statTotalGuests').textContent = totalGuests;
+      document.getElementById('statGroomGuests').textContent = groomGuests;
+      document.getElementById('statBrideGuests').textContent = brideGuests;
+      document.getElementById('statTotalSubmissions').textContent = allData.length;
+    }
+
+    function setFilter(filterType, btnEl) {
+      currentFilter = filterType;
+      document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderList();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
+      renderList();
+    }
+
+    function renderList() {
+      const container = document.getElementById('guestListContainer');
+      let filtered = allData.filter(item => {
+        const matchFilter = currentFilter === 'all' || item.side === currentFilter;
+        const matchSearch = !searchQuery || (item.name && item.name.toLowerCase().includes(searchQuery)) || (item.wish && item.wish.toLowerCase().includes(searchQuery));
+        return matchFilter && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-heart-crack"></i>
+            <p>Chưa có lời chúc nào phù hợp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isGroom = item.side === 'Nhà Trai';
+        const formattedDate = item.timestamp ? new Date(item.timestamp).toLocaleString('vi-VN') : '';
+        return `
+          <div class="guest-card ${isGroom ? 'side-groom' : 'side-bride'}">
+            <div class="guest-card-header">
+              <div class="guest-name">${escapeHtml(item.name)}</div>
+              <span class="guest-badge ${isGroom ? 'badge-groom' : 'badge-bride'}">
+                ${isGroom ? '💙' : '💖'} Khách ${escapeHtml(item.side)}
+              </span>
+            </div>
+            <div class="guest-meta">
+              <span><i class="fa-solid fa-user-group"></i> Đi: <strong>${escapeHtml(item.guestsCount || 1)} người</strong></span>
+              ${formattedDate ? `<span><i class="fa-regular fa-clock"></i> ${formattedDate}</span>` : ''}
+            </div>
+            ${item.wish ? `<div class="guest-wish">“${escapeHtml(item.wish)}”</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.toString()
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    document.addEventListener('DOMContentLoaded', fetchRsvpData);
+  </script>
+</body>
+
+</html>
