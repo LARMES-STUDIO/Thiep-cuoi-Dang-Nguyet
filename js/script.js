@@ -742,7 +742,7 @@ function initAutoScroll() {
         idleTimer = setTimeout(() => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
           idleTimer = setTimeout(startAutoScroll, IDLE_DELAY);
-        }, 3000);
+        }, 10000); // Chờ 10 giây ở cuối trang trước khi quay lại đầu
       }
     }
 
