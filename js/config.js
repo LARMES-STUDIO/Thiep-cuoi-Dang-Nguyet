@@ -17,8 +17,8 @@ const WEDDING_CONFIG = {
   // 2. HÌNH ẢNH (Hỗ trợ đường dẫn local assets/... hoặc CDN URL)
   images: {
     hero: "assets/anh-1.png",           // Ảnh bìa chính trên cùng (Hero Banner)
-    groomAvatar: "assets/anh-chure.png", // Ảnh đại diện Chú Rể (khung gia đình nhà trai)
-    brideAvatar: "assets/anh-codau.png", // Ảnh đại diện Cô Dâu (khung gia đình nhà gái)
+    groomAvatar: "assets/anh-chure.jpg", // Ảnh đại diện Chú Rể (khung gia đình nhà trai)
+    brideAvatar: "assets/anh-codau.jpg", // Ảnh đại diện Cô Dâu (khung gia đình nhà gái)
     duoLeft: "assets/anh-2.jpg",        // Ảnh đôi dáng dọc cao (Khung trái)
     duoRight: "assets/anh-6.jpg",       // Ảnh đôi khung phải
     gallery: [                          // Album hình cưới (Grid)
