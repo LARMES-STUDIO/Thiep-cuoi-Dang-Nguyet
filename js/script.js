@@ -648,32 +648,39 @@ function slugify(text) {
 }
 
 /* ==============================================================================
- * 8. AUTO-SCROLL ENGINE (TỰ ĐỘNG CUỘN TRANG KHI KHÔNG TƯƠNG TÁC trong 30S)
+ * 8. AUTO-SCROLL ENGINE (TỰ ĐỘNG CUỘN TRANG KHI KHÔNG TƯƠNG TÁC)
  * ============================================================================== */
 function initAutoScroll() {
-  const IDLE_DELAY = 2500;      // Đợi 2.5 giây không thao tác thì bắt đầu cuộn
-  const TOTAL_DURATION = 240000;  // 30 giây cuộn từ đầu đến cuối trang
+  const IDLE_DELAY = 2500;        // Đợi 2.5 giây không thao tác thì bắt đầu cuộn
+  const TOTAL_DURATION = 35000;   // 35 giây cuộn từ đầu đến cuối trang
 
   let animationFrameId = null;
   let idleTimer = null;
   let isAutoScrolling = false;
   let lastTimestamp = null;
 
+  // Đảm bảo khi nạp trang luôn về vị trí đầu (Top: 0)
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
   function getMaxScroll() {
     return Math.max(
       document.body.scrollHeight,
-      document.body.offsetHeight,
-      document.documentElement.clientHeight,
       document.documentElement.scrollHeight,
+      document.body.offsetHeight,
       document.documentElement.offsetHeight
     ) - window.innerHeight;
   }
 
   function startAutoScroll() {
     const maxScroll = getMaxScroll();
-    if (maxScroll <= 0) return;
+    if (maxScroll <= 10) return; // Trang chưa tải xong chiều cao
 
-    if ((window.scrollY || window.pageYOffset) >= maxScroll - 5) return; // Đã ở cuối trang
+    const currentY = window.scrollY || window.pageYOffset;
+    if (currentY >= maxScroll - 10) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     isAutoScrolling = true;
     lastTimestamp = null;
@@ -686,15 +693,14 @@ function initAutoScroll() {
       lastTimestamp = timestamp;
 
       const currentMaxScroll = getMaxScroll();
-      if (currentMaxScroll <= 0) {
+      if (currentMaxScroll <= 10) {
         stopAutoScroll();
         return;
       }
 
-      // Tốc độ cuộn tính theo pixel / millisecond dựa trên chiều cao thực tế hiện tại của trang
       const speed = currentMaxScroll / TOTAL_DURATION; // px per ms
-      const currentY = window.scrollY || window.pageYOffset;
-      const nextY = currentY + (speed * delta);
+      const nowY = window.scrollY || window.pageYOffset;
+      const nextY = nowY + (speed * delta);
 
       window.scrollTo(0, nextY);
 
@@ -702,6 +708,10 @@ function initAutoScroll() {
         animationFrameId = requestAnimationFrame(step);
       } else {
         stopAutoScroll();
+        idleTimer = setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          idleTimer = setTimeout(startAutoScroll, IDLE_DELAY);
+        }, 3000);
       }
     }
 
@@ -722,10 +732,16 @@ function initAutoScroll() {
     idleTimer = setTimeout(startAutoScroll, IDLE_DELAY);
   }
 
-  // Chỉ lắng nghe các sự kiện tương tác thực sự từ người dùng (tránh pointerdown/mousedown giả khi tự cuộn)
+  // Chỉ ngắt tự cuộn khi người dùng thực sự thao tác (vuốt/cuộn/bấm phím)
   const userEvents = ['wheel', 'touchstart', 'touchmove', 'keydown'];
   userEvents.forEach(evt => {
     window.addEventListener(evt, handleUserInteraction, { passive: true });
+  });
+
+  // Khởi động cuộn sau khi toàn bộ ảnh nạp xong
+  window.addEventListener('load', () => {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(startAutoScroll, IDLE_DELAY);
   });
 
   idleTimer = setTimeout(startAutoScroll, IDLE_DELAY);

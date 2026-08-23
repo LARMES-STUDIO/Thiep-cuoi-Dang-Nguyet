@@ -122,9 +122,6 @@ D:\Web\Invitation\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
 D:\Web\Invitation\obj\Debug\net10.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
 D:\Web\Invitation\obj\Debug\net10.0\scopedcss\bundle\Invitation.styles.css
 D:\Web\Invitation\obj\Debug\net10.0\scopedcss\projectbundle\Invitation.bundle.scp.css
-D:\Web\Invitation\obj\Debug\net10.0\compressed\0p1m2hwaym-{0}-muf6huue80-muf6huue80.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\yshvp4rkjn-{0}-b9sayid5wm-b9sayid5wm.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\3gcd2qmgvw-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 D:\Web\Invitation\obj\Debug\net10.0\compressed\r899hsps97-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\Web\Invitation\obj\Debug\net10.0\compressed\yt062n89d7-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\Web\Invitation\obj\Debug\net10.0\compressed\4o4d1z1mit-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -197,8 +194,4 @@ D:\Web\Invitation\obj\Debug\net10.0\Invitation.pdb
 D:\Web\Invitation\obj\Debug\net10.0\Invitation.genruntimeconfig.cache
 D:\Web\Invitation\obj\Debug\net10.0\ref\Invitation.dll
 D:\Web\Invitation\obj\Debug\net10.0\compressed\pt5efwbt45-{0}-p0mvb0jdfp-p0mvb0jdfp.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\g6xvw3mvk0-{0}-ro6drhxpcd-ro6drhxpcd.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\i70vtvwcf9-{0}-l0jn9izwiu-l0jn9izwiu.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\2v3ag7lybv-{0}-h8i4h380z2-h8i4h380z2.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\k8li6yd3ji-{0}-jbt9x7qqwv-jbt9x7qqwv.gz
-D:\Web\Invitation\obj\Debug\net10.0\compressed\63jldjpf5f-{0}-hw8ely419f-hw8ely419f.gz
+D:\Web\Invitation\obj\Debug\net10.0\Invitation.sourcelink.json
