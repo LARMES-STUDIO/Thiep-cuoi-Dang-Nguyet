@@ -652,7 +652,7 @@ function slugify(text) {
  * ============================================================================== */
 function initAutoScroll() {
   const IDLE_DELAY = 1000;       // Đợi 2.5 giây không thao tác thì bắt đầu cuộn
-  const TOTAL_DURATION = 40000;  // 40 giây cuộn cực kỳ êm ái từ đầu đến cuối trang
+  const TOTAL_DURATION = 120000;  // 40 giây cuộn cực kỳ êm ái từ đầu đến cuối trang
 
   let animationFrameId = null;
   let idleTimer = null;
@@ -701,10 +701,8 @@ function initAutoScroll() {
       const delta = timestamp - lastTimestamp;
       lastTimestamp = timestamp;
 
-      // Tính toán tốc độ cuộn đồng đều tuyệt đối trên mọi màn hình (pixel/ms)
-      // Điện thoại: 165px/s (vừa tầm mắt đọc, không chậm rùa) | Máy tính: 185px/s
-      const pxPerSec = window.innerWidth < 768 ? 165 : 185;
-      const speed = pxPerSec / 1000;
+      // Tính toán vị trí Y mịn tuyệt đối bằng số thực subpixel
+      const speed = cachedMaxScroll / TOTAL_DURATION; // px / ms
       accumulatedY += speed * delta;
 
       window.scrollTo(0, accumulatedY);
