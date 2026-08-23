@@ -31,9 +31,37 @@ document.addEventListener('DOMContentLoaded', () => {
   // 7. Khởi tạo Tải file Lịch sự kiện (.ics)
   initCalendarDownload(WEDDING_CONFIG);
 
-  // 8. Khởi tạo Tự động cuộn trang 30s khi người dùng không tương tác
-  initAutoScroll();
+  // 8. Chờ ảnh quan trọng (nửa trên trang) load xong → khởi tạo Auto-Scroll
+  preloadCriticalImages().then(() => {
+    initAutoScroll();
+  });
 });
+
+/* ==============================================================================
+ * 0. SMART IMAGE PRELOADER (CHỈ CHỜ ẢNH PHẦN TRÊN - PHẦN DƯỚI TẢI NỀN)
+ * ============================================================================== */
+function preloadCriticalImages() {
+  // Chỉ chờ các ảnh quan trọng nằm trong 2-3 màn hình đầu tiên
+  const criticalIds = ['imgHero', 'imgDuoLeft', 'imgDuoRight', 'imgGroomAvatar', 'imgBrideAvatar'];
+  const promises = criticalIds.map(id => {
+    const img = document.getElementById(id);
+    if (!img) return Promise.resolve();
+    if (img.complete && img.naturalWidth > 0) {
+      return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+    }
+    if (img.src) {
+      return new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }
+    return Promise.resolve();
+  });
+
+  // Tối đa 3 giây — đủ nhanh mà vẫn đảm bảo ảnh đầu trang sẵn sàng
+  const timeout = new Promise(resolve => setTimeout(resolve, 3000));
+  return Promise.race([Promise.all(promises), timeout]);
+}
 
 /* ==============================================================================
  * 1. DOM MANIPULATION & DATA BINDING

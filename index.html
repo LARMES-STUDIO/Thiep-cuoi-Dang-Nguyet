@@ -8,6 +8,13 @@
   <meta name="description" content="">
   <link rel="icon" type="image/png" href="assets/heart.png">
 
+  <!-- Preload ảnh quan trọng nhất để trình duyệt tải song song ngay khi đọc HTML -->
+  <link rel="preload" as="image" href="assets/anh-1.png">
+  <link rel="preload" as="image" href="assets/anh-2.jpg">
+  <link rel="preload" as="image" href="assets/anh-6.jpg">
+  <link rel="preload" as="image" href="assets/anh-chure.jpg">
+  <link rel="preload" as="image" href="assets/anh-codau.jpg">
+
   <!-- Google Fonts: Italianno & Crimson Text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- Modular Stylesheet (Theming via CSS Variables) -->
-  <link rel="stylesheet" href="css/style.css?v=2.4">
+  <link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 
 <body>
@@ -101,10 +108,10 @@
     <!-- 3. HERO DUO GALLERY PHOTOS -->
     <section class="hero-duo-photos">
       <div class="photo-card-wrap photo-card-tall cinematic delay-1" data-animate>
-        <img id="imgDuoLeft" class="img-cover" alt="Ảnh đôi góc trái" loading="lazy">
+        <img id="imgDuoLeft" class="img-cover" alt="Ảnh đôi góc trái" loading="eager">
       </div>
       <div class="photo-card-wrap photo-card-short cinematic delay-2" data-animate>
-        <img id="imgDuoRight" class="img-cover" alt="Ảnh đôi góc phải" loading="lazy">
+        <img id="imgDuoRight" class="img-cover" alt="Ảnh đôi góc phải" loading="eager">
       </div>
     </section>
 
@@ -397,8 +404,8 @@
   </div>
 
   <!-- Dynamic Config and DOM Engine Scripts -->
-  <script src="js/config.js?v=2.7"></script>
-  <script src="js/script.js?v=2.7"></script>
+  <script src="js/config.js?v=3.1"></script>
+  <script src="js/script.js?v=3.1"></script>
 </body>
 
 </html>
