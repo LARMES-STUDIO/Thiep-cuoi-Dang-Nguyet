@@ -48,6 +48,7 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   background-color: var(--color-page-bg);
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -59,6 +60,9 @@ body {
   display: flex;
   justify-content: center;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Khung hiển thị giao diện thiệp tối ưu hóa cho Mobile */
@@ -70,6 +74,14 @@ body {
   overflow: hidden;
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.15);
   min-height: 100vh;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  content-visibility: auto;
 }
 
 /* ==============================================================================
