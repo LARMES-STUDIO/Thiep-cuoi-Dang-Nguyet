@@ -701,8 +701,10 @@ function initAutoScroll() {
       const delta = timestamp - lastTimestamp;
       lastTimestamp = timestamp;
 
-      // Tính toán vị trí Y mịn tuyệt đối bằng số thực subpixel
-      const speed = cachedMaxScroll / TOTAL_DURATION; // px / ms
+      // Tính toán tốc độ cuộn đồng đều tuyệt đối trên mọi màn hình (pixel/ms)
+      // Điện thoại: 165px/s (vừa tầm mắt đọc, không chậm rùa) | Máy tính: 185px/s
+      const pxPerSec = window.innerWidth < 768 ? 165 : 185;
+      const speed = pxPerSec / 1000;
       accumulatedY += speed * delta;
 
       window.scrollTo(0, accumulatedY);
