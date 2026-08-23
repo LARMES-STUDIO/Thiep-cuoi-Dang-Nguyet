@@ -94,7 +94,7 @@ const WEDDING_CONFIG = {
     isoDateTime: "2027-01-20T09:00:00+07:00", // Định dạng chuẩn cho Countdown & Calendar (.ics)
     venueName: "TRUNG TÂM HỘI NGHỊ TIỆC CƯỚI GRAND PALACE",
     venueHall: "Sảnh Kim Cương (Lầu 2)",
-    venueAddress: "142/18 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh",
+    venueAddress: "63 Mạc Đĩnh Chi, Tân Định, TP.Hồ Chí Minh",
     mapUrl: "https://maps.google.com/?q=Grand+Palace+142+Cong+Hoa+Tan+Binh"
   },
 
